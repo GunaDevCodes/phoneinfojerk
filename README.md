@@ -26,3 +26,23 @@ cd phoneinfojerk
 # make installer executable and run
 chmod +x gen.sh
 bash gen.sh
+
+---
+
+## Usage Instructions
+
+### Basic offline/local analysis
+```bash
+# Analyze an Indian number locally
+phoneinfojerk "+919876543210" -r IN
+
+phoneinfojerk "+919876543210" -r IN -o report.json
+cat report.json
+
+# Set your API keys
+export NUMVERIFY_KEY="your_numverify_key"
+export TWILIO_SID="your_twilio_sid"
+export TWILIO_TOKEN="your_twilio_token"
+
+# Run online lookup
+phoneinfojerk "+919876543210" -r IN --external
